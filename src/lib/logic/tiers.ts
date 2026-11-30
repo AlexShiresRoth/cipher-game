@@ -111,5 +111,6 @@ export function getTierByMoves(
 	if (usedOnlyCipherLetters && isGameOver) {
 		return tiers[7];
 	}
-	return tiers[factor || 0] || tiers[6];
+	// Ninja is a special award, never a normal penalty-score tier.
+	return tiers[Math.min(factor, 6)] || tiers[6];
 }
