@@ -43,6 +43,24 @@ describe('getTiersByMoves', () => {
 		expect(tier.phrase).toEqual(tiers[7].phrase);
 	});
 
+	it.each([false, true])(
+		'does not award Ninja for a penalty score of seven (game over: %s)',
+		(isGameOver) => {
+			const tier = getTierByMoves(
+				9,
+				0,
+				[true, false, true, false, true, false, true, true, true],
+				getAlphaState(mockCipherState),
+				isGameOver,
+				5,
+				mockCipherWord.split('')
+			);
+
+			expect(tier).toEqual(tiers[6]);
+			expect(tier.emoji).not.toBe(tiers[7].emoji);
+		}
+	);
+
 	it('should return the lowest tier', () => {
 		const tier = getTierByMoves(
 			9,
