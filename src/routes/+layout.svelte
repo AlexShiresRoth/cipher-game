@@ -33,7 +33,7 @@
 	{@render children()}
 </main>
 
-<footer class="app-footer dark:bg-background mt-8 flex w-full flex-col items-center bg-gray-100">
+<footer class="app-footer dark:bg-background m-auto flex w-full flex-col items-center bg-gray-100">
 	<div
 		class="flex w-full items-center border-b border-b-gray-200/50 px-4 py-2 dark:border-b-gray-100/10"
 	>
